@@ -1,9 +1,24 @@
+"""
+Visualization utilities for clustering analysis.
+
+This module provides visualization functions for K-means clustering results
+and other clustering algorithms.
+"""
+
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 
+
 def visualize_kmeans_clusters(df, n_clusters=10):
+    """
+    Visualize K-means clustering results using PCA for dimensionality reduction.
+    
+    Parameters:
+        df (pd.DataFrame): Input dataframe with device, scan, and process data
+        n_clusters (int): Number of clusters for K-means
+    """
     # Step 1: Create (device, scan) x procName matrix
     scan_proc_counts = df.groupby(['device', 'scan', 'procName']).size().unstack(fill_value=0)
 

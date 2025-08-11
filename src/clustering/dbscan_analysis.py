@@ -1,3 +1,10 @@
+"""
+DBSCAN clustering analysis for device behavior anomaly detection.
+
+This module implements DBSCAN clustering with automatic parameter selection
+to identify devices that exhibit outlier behavior patterns.
+"""
+
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import StandardScaler
@@ -7,12 +14,14 @@ from sklearn.decomposition import PCA
 from kneed import KneeLocator
 import matplotlib.pyplot as plt
 
+
 def build_scan_proc_counts(df):
     """
     Create a pivot table with (device, scan) as rows and process names as columns.
     Values are counts of each process in a scan.
     """
     return df.groupby(['device', 'scan', 'procName']).size().unstack(fill_value=0)
+
 
 def scale_features(df_counts):
     """
@@ -21,6 +30,7 @@ def scale_features(df_counts):
     """
     scaler = StandardScaler()
     return scaler.fit_transform(df_counts)
+
 
 def reduce_dimensionality(X, n_components=10):
     """
@@ -31,6 +41,7 @@ def reduce_dimensionality(X, n_components=10):
     X_reduced = pca.fit_transform(X)
     print(f"PCA explained variance ratio sum: {pca.explained_variance_ratio_.sum():.2f}")
     return X_reduced
+
 
 def plot_k_distance(X, k=5):
     """
@@ -50,6 +61,7 @@ def plot_k_distance(X, k=5):
     plt.show()
 
     return kth_distances
+
 
 def find_elbow_point(distances):
     """
@@ -71,6 +83,7 @@ def find_elbow_point(distances):
 
     return distances[elbow_index]
 
+
 def run_dbscan(X, eps, min_samples=5):
     """
     Run the DBSCAN clustering algorithm.
@@ -78,6 +91,7 @@ def run_dbscan(X, eps, min_samples=5):
     """
     dbscan = DBSCAN(eps=eps, min_samples=min_samples)
     return dbscan.fit_predict(X)
+
 
 def anomalous_devices_DBSCAN(df, pca_components=10, k=5, show_plot=True):
     """

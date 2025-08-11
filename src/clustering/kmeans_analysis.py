@@ -1,5 +1,13 @@
+"""
+K-means clustering analysis for device behavior anomaly detection.
+
+This module implements K-means clustering to identify devices that exhibit
+unusual behavior patterns by analyzing their process execution profiles.
+"""
+
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
+
 
 def get_devices_not_in_top_clusters(df, n_clusters=10, top_n=2):
     """

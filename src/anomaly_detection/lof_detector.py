@@ -1,24 +1,28 @@
-###############################################################
-################## LOF Outlier Detector #######################
-###############################################################
+"""
+Local Outlier Factor (LOF) based anomaly detection.
+
+This module implements LOF algorithm to detect anomalous processes 
+and devices based on their behavior patterns.
+"""
 
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import LocalOutlierFactor
 
+
 def lof_outliers(df, z_thresh=3, count_thresh=50, contamination=0.01):
     """
     Detects anomalous processes in scan data using Local Outlier Factor.
 
     Parameters:
-    - file_path (str): Path to the CSV file.
-    - z_thresh (float): Z-score threshold for process anomaly detection.
-    - count_thresh (int): Minimum count threshold for including a process.
-    - contamination (float): LOF contamination parameter.
+        df (pd.DataFrame): Input dataframe with device, scan, and process data
+        z_thresh (float): Z-score threshold for process anomaly detection
+        count_thresh (int): Minimum count threshold for including a process
+        contamination (float): LOF contamination parameter
 
     Returns:
-    - pd.DataFrame: Filtered DataFrame of anomalous processes with high count.
+        pd.DataFrame: Filtered DataFrame of anomalous processes with high count
     """
     
     # Count processes per scan
@@ -77,5 +81,3 @@ def lof_outliers(df, z_thresh=3, count_thresh=50, contamination=0.01):
                 })
 
     return pd.DataFrame(records)
-
-

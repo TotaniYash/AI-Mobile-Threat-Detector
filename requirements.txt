@@ -1,0 +1,23 @@
+# Core data science libraries
+pandas>=1.5.0
+numpy>=1.21.0
+
+# Machine learning libraries
+scikit-learn>=1.1.0
+
+# Clustering and outlier detection
+kneed>=0.7.0
+
+# Fuzzy string matching
+rapidfuzz>=2.0.0
+jellyfish>=0.9.0
+
+# Statistical analysis and change point detection
+ruptures>=1.1.0
+
+# Visualization
+matplotlib>=3.5.0
+
+# Optional: Jupyter notebook support (if needed)
+# jupyter>=1.0.0
+# ipykernel>=6.0.0
