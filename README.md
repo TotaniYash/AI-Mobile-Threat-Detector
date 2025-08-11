@@ -1,7 +1,6 @@
 # Fields ML Project - Mobile Device Security Analysis
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A comprehensive machine learning project for detecting anomalous behavior in mobile devices using multiple clustering and outlier detection algorithms. This system analyzes process execution patterns to identify potentially compromised devices.
 
@@ -257,12 +256,16 @@ Contributions are welcome! Please feel free to submit pull requests or open issu
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project's license is not yet specified. Please contact the author for licensing information.
 
-## 👤 Author
+## � Authors & Collaborators
 
-**TotaniYash**
+**TotaniYash** 
 - GitHub: [@TotaniYash](https://github.com/TotaniYash)
+
+**Collaborators:**
+- **Ethan Ross**
+- **Peter Zenz**
 
 ## 🙏 Acknowledgments
 
